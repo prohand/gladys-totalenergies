@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-28
+
 - Docs: new « Gas contract (Gazpar) » section: use a Base template for a
   fixed-price gas offer, and feed a kWh MQTT index from the Gazpar m³ index
   with a scene.
@@ -68,7 +70,8 @@ the notes of the version's GitHub Release.
   Release workflow, multi-arch image build, GitHub Releases, Dependabot.
 - `SECURITY.md`, `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.0...v0.1.1
