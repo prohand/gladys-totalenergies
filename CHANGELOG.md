@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+- Docs: « Gas contract (Gazpar) » section: type the conversion coefficient
+  into the formula instead of taking the one the Gazpar integration
+  publishes, and explain that a value counts on the day it reaches Gladys
+  (GRDF data often comes two days late).
+
 ## [0.1.4] - 2026-11-28
 
 - Docs: new « Gas contract (Gazpar) » section: use a Base template for a

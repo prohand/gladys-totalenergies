@@ -174,12 +174,17 @@ Conviene saber:
 - **Coeficiente**: tome un valor medio de su factura (alrededor de 11) y **no
   lo cambie después**. La escena multiplica el índice completo: pasar de
   11,20 a 11,25 en un índice de 5.000 m³ daría un salto de 250 kWh de golpe.
+  Escríbalo en la fórmula: no use el coeficiente que la integración Gazpar
+  puede publicar, cambia con las actualizaciones de GRDF.
 - Si el índice Gazpar ya está en kWh, omita la variable y envíe directamente
   `{{triggerEvent.last_value}}`.
 - El primer valor sirve de punto de partida: el consumo aparece a partir del
   valor siguiente (al día siguiente).
-- GRDF envía un valor al día, a menudo al día siguiente: todo el día cae en
-  una sola franja de 30 minutos. Los totales diarios y mensuales son
-  correctos, el detalle por hora no tiene sentido.
+- GRDF envía un valor al día, a menudo con dos días de retraso. Gladys
+  guarda un valor cuando llega (un mensaje MQTT no lleva fecha): el consumo
+  de un día cuenta el día en que llega a Gladys, en una sola franja de 30
+  minutos. Los totales mensuales son correctos (salvo alrededor de un cambio
+  de mes), el detalle diario está desplazado, el detalle por hora no tiene
+  sentido.
 - El historial pasado no se recupera: la escena solo envía los valores
   nuevos. Después, Gladys calcula los días nuevos por sí mismo.

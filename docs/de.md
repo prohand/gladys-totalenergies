@@ -180,13 +180,18 @@ Gut zu wissen:
 
 - **Umrechnungsfaktor**: Nehmen Sie einen Mittelwert von Ihrer Rechnung (um 11) und **ändern Sie ihn danach nicht mehr**. Die Szene multipliziert den
   ganzen Zählerstand: Von 11,20 auf 11,25 bei 5.000 m³ ergäbe auf einen
-  Schlag einen Sprung von 250 kWh.
+  Schlag einen Sprung von 250 kWh. Tragen Sie ihn fest in die Formel ein:
+  Nehmen Sie nicht den Faktor, den die Gazpar-Integration eventuell
+  veröffentlicht, er ändert sich mit den GRDF-Aktualisierungen.
 - Ist der Gazpar-Zählerstand schon in kWh, lassen Sie die Variable weg und
   senden Sie direkt `{{triggerEvent.last_value}}`.
 - Der erste Wert ist der Ausgangspunkt: Der Verbrauch erscheint ab dem
   nächsten Wert (am Folgetag).
-- GRDF sendet einen Wert pro Tag, oft am Folgetag: Der ganze Tag landet in
-  einem einzigen 30-Minuten-Intervall. Tages- und Monatssummen stimmen, die
+- GRDF sendet einen Wert pro Tag, oft zwei Tage verspätet. Gladys speichert
+  einen Wert bei seiner Ankunft (eine MQTT-Nachricht enthält kein Datum):
+  Der Verbrauch eines Tages zählt an dem Tag, an dem er in Gladys ankommt,
+  in einem einzigen 30-Minuten-Intervall. Die Monatssummen stimmen (außer um
+  einen Monatswechsel herum), die Tageswerte sind verschoben, die
   stündliche Aufteilung ist bedeutungslos.
 - Die Vergangenheit wird nicht übernommen: Die Szene sendet nur neue Werte.
   Danach berechnet Gladys die neuen Tage selbst.
