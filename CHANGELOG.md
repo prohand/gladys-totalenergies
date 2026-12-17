@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-17
+
 - Docs: the gas conversion coefficient depends on the town and on the gas
   supplied (about 10.7 to 12.8 with H gas, 9.5 to 10.5 with B gas): take it
   from your bill or your GRDF customer area.
@@ -87,7 +89,8 @@ the notes of the version's GitHub Release.
   Release workflow, multi-arch image build, GitHub Releases, Dependabot.
 - `SECURITY.md`, `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.6...HEAD
+[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.7...HEAD
+[0.1.7]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.3...v0.1.4
