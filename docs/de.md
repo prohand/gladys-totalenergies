@@ -192,11 +192,14 @@ MQTT-Zähler, den eine Szene füttert.
 
 Gut zu wissen:
 
-- **Umrechnungsfaktor**: Nehmen Sie einen Mittelwert von Ihrer Rechnung (um 11) und **ändern Sie ihn danach nicht mehr**. Die Szene multipliziert den
+- **Umrechnungsfaktor**: Nehmen Sie einen Mittelwert von Ihrer Rechnung oder Ihrem GRDF-Kundenbereich und **ändern Sie ihn danach nicht mehr**. Die Szene multipliziert den
   ganzen Zählerstand: Von 11,20 auf 11,25 bei 5.000 m³ ergäbe auf einen
   Schlag einen Sprung von 250 kWh. Tragen Sie ihn fest in die Formel ein:
   Nehmen Sie nicht den Faktor, den die Gazpar-Integration eventuell
-  veröffentlicht, er ändert sich mit den GRDF-Aktualisierungen.
+  veröffentlicht, er ändert sich mit den GRDF-Aktualisierungen. Er hängt von
+  Ihrer Gemeinde (Höhe, Lieferdruck) und vom gelieferten Gas ab: 10,7 bis 12,8
+  bei **H-Gas** (fast ganz Frankreich), 9,5 bis 10,5 bei **L-Gas (gaz B)**
+  (Hauts-de-France). Die 11.2 aus dem Beispiel passt also nicht für alle.
 - Ist der Gazpar-Zählerstand schon in kWh, lassen Sie die Variable weg und
   senden Sie direkt `{{triggerEvent.last_value}}`.
 - Der erste Wert ist der Ausgangspunkt: Der Verbrauch erscheint ab dem

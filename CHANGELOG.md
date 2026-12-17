@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+- Docs: the gas conversion coefficient depends on the town and on the gas
+  supplied (about 10.7 to 12.8 with H gas, 9.5 to 10.5 with B gas): take it
+  from your bill or your GRDF customer area.
+
 ## [0.1.6] - 2026-12-17
 
 - Docs: new « What the calculation covers » section: the costs are an
