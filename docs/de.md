@@ -141,6 +141,20 @@ ihre Berechnung in der Energieüberwachung von Gladys neu.
   zweimal im Jahr): Aktualisieren Sie den Vertrag unter **Energie >
   Verträge** (siehe [Preisänderung](#preisänderung)).
 
+## Was die Berechnung abdeckt
+
+Die von Gladys berechneten Kosten sind eine **Schätzung**, um Ihren
+Verbrauch zu verfolgen, kein Werkzeug zur Prüfung Ihrer Rechnungen.
+
+- **Abgedeckt**: die kWh Ihres Zählers × der kWh-Bruttopreis des Vertrags,
+  plus die Grundgebühr (brutto).
+- **Nicht abgedeckt**: alles, was weder im kWh-Preis noch in der
+  Grundgebühr steckt (einmalige Gebühren, Nachberechnungen, Rabatte…),
+  sowie eine Preisänderung, die noch nicht im Vertrag eingetragen ist.
+- **Gas**: Zusätzlich ist der Umrechnungsfaktor fest, und die Werte
+  erhalten das Datum ihrer Ankunft in Gladys (siehe
+  [Gasvertrag (Gazpar)](#gasvertrag-gazpar)).
+
 ## Fehlerbehebung
 
 - **Kein Gerät in der Erkennung**: Prüfen Sie, ob ein Vertrag aus einer
