@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+- Docs: new « What the calculation covers » section: the costs are an
+  estimate to follow the consumption, not a tool to check the bills; what is
+  covered and what is not.
+
 ## [0.1.5] - 2026-12-16
 
 - Docs: « Gas contract (Gazpar) » section: type the conversion coefficient

@@ -132,6 +132,20 @@ again from the Gladys energy monitoring.
 - TotalEnergies prices change (up to twice a year for some offers): update
   the contract (see [Price change](#price-change)).
 
+## What the calculation covers
+
+The costs Gladys computes are an **estimate** to follow your consumption,
+not a tool to check your bills.
+
+- **Covered**: the kWh of your meter × the kWh price (incl. taxes) of the
+  contract, plus the subscription (incl. taxes).
+- **Not covered**: anything that is neither in the kWh price nor in the
+  subscription (one-off fees, adjustments, discounts…), nor a price change
+  not yet typed into the contract.
+- **Gas**: on top of that, the conversion coefficient is fixed and values
+  are dated when they reach Gladys (see
+  [Gas contract (Gazpar)](#gas-contract-gazpar)).
+
 ## Troubleshooting
 
 - **No device in Discovery**: check that a contract was created from a

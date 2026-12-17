@@ -135,6 +135,20 @@ lanzar su cálculo desde el seguimiento de energía de Gladys.
 - Los precios de TotalEnergies cambian (hasta dos veces al año en algunas
   ofertas): actualice el contrato (vea [Cambio de precio](#cambio-de-precio)).
 
+## Qué cubre el cálculo
+
+Los costes que calcula Gladys son una **estimación** para seguir su
+consumo, no una herramienta para comprobar sus facturas.
+
+- **Cubierto**: los kWh de su contador × el precio del kWh con impuestos
+  del contrato, más la suscripción con impuestos.
+- **No cubierto**: todo lo que no está ni en el precio del kWh ni en la
+  suscripción (gastos puntuales, regularizaciones, descuentos…), ni un
+  cambio de precio aún no introducido en el contrato.
+- **Gas**: además, el coeficiente de conversión es fijo y los valores
+  llevan la fecha de su llegada a Gladys (vea
+  [Contrato de gas (Gazpar)](#contrato-de-gas-gazpar)).
+
 ## Solución de problemas
 
 - **Ningún dispositivo en Descubrimiento**: compruebe que hay un contrato
