@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-17
+
 - Docs: new « What the calculation covers » section: the costs are an
   estimate to follow the consumption, not a tool to check the bills; what is
   covered and what is not.
@@ -81,7 +83,8 @@ the notes of the version's GitHub Release.
   Release workflow, multi-arch image build, GitHub Releases, Dependabot.
 - `SECURITY.md`, `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.5...HEAD
+[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.6...HEAD
+[0.1.6]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.4...v0.1.5
 [0.1.4]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.2...v0.1.3
