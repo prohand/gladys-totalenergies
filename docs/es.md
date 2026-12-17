@@ -185,11 +185,14 @@ por una escena.
 
 Conviene saber:
 
-- **Coeficiente**: tome un valor medio de su factura (alrededor de 11) y **no
+- **Coeficiente**: tome un valor medio de su factura o de su área de cliente GRDF y **no
   lo cambie después**. La escena multiplica el índice completo: pasar de
   11,20 a 11,25 en un índice de 5.000 m³ daría un salto de 250 kWh de golpe.
   Escríbalo en la fórmula: no use el coeficiente que la integración Gazpar
-  puede publicar, cambia con las actualizaciones de GRDF.
+  puede publicar, cambia con las actualizaciones de GRDF. Depende de su
+  municipio (altitud, presión de suministro) y del gas distribuido: de 10,7 a
+  12,8 con **gas H** (casi toda Francia), de 9,5 a 10,5 con **gas B**
+  (Hauts-de-France). El 11.2 del ejemplo no vale para todos.
 - Si el índice Gazpar ya está en kWh, omita la variable y envíe directamente
   `{{triggerEvent.last_value}}`.
 - El primer valor sirve de punto de partida: el consumo aparece a partir del
