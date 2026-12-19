@@ -171,12 +171,15 @@ por una escena.
    (bloque « Seguimiento energético »), y luego **Guardar**.
 2. Asocie su contrato TotalEnergies a este contador MQTT.
 3. Cree una escena:
-   - Disparador: el « Índice del contador » del dispositivo Gazpar cambia de
-     valor.
-   - Acción **Definir una variable**, modo **Calculado**:
-     `{{triggerEvent.last_value}} * 11.2` (su coeficiente de conversión, con
-     punto y no con coma).
-   - Acción **Enviar un mensaje MQTT**: el topic del índice, que aparece en
+   - Disparador **Activador programado**, **Todos los días**, por ejemplo a
+     las 12:00 (después de la actualización nocturna de Gazpar).
+   - Acción **Obtener valor del dispositivo**: el dispositivo Gazpar,
+     función « Índice del contador ».
+   - Acción **Establecer una variable**, modo **Calculado**:
+     `round(… * 11.2, 1)`, donde `…` es la variable « Último valor del
+     dispositivo » (escriba `{{` para elegirla) y 11.2 su coeficiente de
+     conversión, con punto y no con coma.
+   - Acción **Enviar mensaje MQTT**: el topic del índice, que aparece en
      la ficha del dispositivo MQTT
      (`gladys/master/device/<dispositivo>/feature/<índice>/state`), y como
      mensaje la variable del paso anterior (escriba `{{` para elegirla).
@@ -193,13 +196,20 @@ Conviene saber:
   municipio (altitud, presión de suministro) y del gas distribuido: de 10,7 a
   12,8 con **gas H** (casi toda Francia), de 9,5 a 10,5 con **gas B**
   (Hauts-de-France). El 11.2 del ejemplo no vale para todos.
+- **Por qué un activador programado**: la integración Gazpar publica sus
+  valores con su fecha GRDF. Gladys los guarda en el historial, pero no
+  inicia las escenas para un valor fechado: un disparador « cambia de
+  valor » en un dispositivo Gazpar no se activa nunca. Sin consumo, la
+  escena vuelve a enviar el mismo índice: Gladys cuenta 0 kWh, y la ficha
+  del contador MQTT no muestra « Sin valor reciente » (aparece tras 48 h sin
+  valor).
 - Si el índice Gazpar ya está en kWh, omita la variable y envíe directamente
-  `{{triggerEvent.last_value}}`.
+  « Último valor del dispositivo ».
 - El primer valor sirve de punto de partida: el consumo aparece a partir del
   valor siguiente (al día siguiente).
 - GRDF envía un valor al día, a menudo con dos días de retraso. Gladys
-  guarda un valor cuando llega (un mensaje MQTT no lleva fecha): el consumo
-  de un día cuenta el día en que llega a Gladys, en una sola franja de 30
+  guarda un valor cuando la escena lo envía (un mensaje MQTT no lleva
+  fecha): el consumo de un día cuenta el día en que se envía, en una sola franja de 30
   minutos. Los totales mensuales son correctos (salvo alrededor de un cambio
   de mes), el detalle diario está desplazado, el detalle por hora no tiene
   sentido.

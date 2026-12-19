@@ -10,6 +10,11 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+- Docs: « Gas contract (Gazpar) » section: run the scene on a daily
+  scheduled trigger and read the Gazpar index with « Get device value ».
+  Gazpar publishes dated values, and Gladys starts no scene for a dated
+  value, so a « changes value » trigger never fired.
+
 ## [0.1.7] - 2026-12-17
 
 - Docs: the gas conversion coefficient depends on the town and on the gas

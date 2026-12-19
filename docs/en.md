@@ -167,11 +167,14 @@ day. So you go through an MQTT meter, fed by a scene.
    block), then **Save**.
 2. Link your TotalEnergies contract to this MQTT meter.
 3. Create a scene:
-   - Trigger: the « Meter index » of the Gazpar device changes value.
-   - Action **Set a variable**, **Calculated** mode:
-     `{{triggerEvent.last_value}} * 11.2` (your conversion coefficient, with
-     a dot, not a comma).
-   - Action **Send an MQTT message**: the index topic, shown on the MQTT
+   - Trigger **Scheduled trigger**, **Every day**, for instance at 12:00
+     (after the night Gazpar update).
+   - Action **Get device value**: the Gazpar device, « Meter index »
+     feature.
+   - Action **Set a variable**, **Computed** mode: `round(… * 11.2, 1)`,
+     where `…` is the « Device last value » variable (type `{{` to pick it)
+     and 11.2 your conversion coefficient, with a dot, not a comma.
+   - Action **Send MQTT Message**: the index topic, shown on the MQTT
      device card (`gladys/master/device/<device>/feature/<index>/state`), and
      as message the variable of the previous step (type `{{` to pick it).
 4. In the **Energy consumption** widget, pick the cost of this meter and
@@ -187,13 +190,19 @@ Good to know:
   delivery pressure) and on the gas supplied: 10.7 to 12.8 with **H gas**
   (almost all of France), 9.5 to 10.5 with **B gas** (Hauts-de-France). So the
   11.2 of the example does not suit everyone.
+- **Why a scheduled trigger**: the Gazpar integration publishes its values
+  with their GRDF date. Gladys stores them in the history, but does not
+  start scenes for a dated value: a « changes value » trigger on a Gazpar
+  device never fires. Without consumption, the scene sends the same index
+  again: Gladys counts 0 kWh, and the MQTT meter card does not show « No
+  recent value » (shown after 48 h without a value).
 - If the Gazpar index is already in kWh, skip the variable and send
-  `{{triggerEvent.last_value}}` directly.
+  « Device last value » directly.
 - The first value is the starting point: consumption shows from the next
   value (the next day).
 - GRDF sends one value a day, often two days late. Gladys records a value
-  when it arrives (an MQTT message carries no date): a day's consumption
-  counts on the day it reaches Gladys, in a single 30-minute slot. Monthly
+  when the scene sends it (an MQTT message carries no date): a day's
+  consumption counts on the day it is sent, in a single 30-minute slot. Monthly
   totals are right (except around the end of a month), the daily detail is
   shifted, the hourly detail means nothing.
 - Past history is not recovered: the scene only sends new values. After
