@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.8] - 2026-12-19
+
 - Docs: « Gas contract (Gazpar) » section: run the scene on a daily
   scheduled trigger and read the Gazpar index with « Get device value ».
   Gazpar publishes dated values, and Gladys starts no scene for a dated
@@ -94,7 +96,8 @@ the notes of the version's GitHub Release.
   Release workflow, multi-arch image build, GitHub Releases, Dependabot.
 - `SECURITY.md`, `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.7...HEAD
+[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.8...HEAD
+[0.1.8]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.5...v0.1.6
 [0.1.5]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.4...v0.1.5
