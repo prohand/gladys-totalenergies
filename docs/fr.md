@@ -173,10 +173,14 @@ scène.
    fonctionnalités** (bloc « Suivi énergétique »), puis **Enregistrer**.
 2. Liez votre contrat TotalEnergies à ce compteur MQTT.
 3. Créez une scène :
-   - Déclencheur : « Index compteur » de l'appareil Gazpar change de valeur.
+   - Déclencheur **Déclenchement programmé**, **Tous les jours**, par
+     exemple à 12:00 (après la mise à jour Gazpar de la nuit).
+   - Action **Récupérer le dernier état** : l'appareil Gazpar,
+     fonctionnalité « Index compteur ».
    - Action **Définir une variable**, mode **Calculée** :
-     `{{triggerEvent.last_value}} * 11.2` (votre coefficient de conversion,
-     avec un point et pas une virgule).
+     `round(… * 11.2, 1)`, où `…` est la variable « Dernière valeur de
+     l'appareil » (tapez `{{` pour la choisir) et 11.2 votre coefficient de
+     conversion, avec un point et pas une virgule.
    - Action **Envoyer un message MQTT** : le topic de l'index, affiché sur
      la fiche de l'appareil MQTT
      (`gladys/master/device/<appareil>/feature/<index>/state`), et comme
@@ -194,13 +198,19 @@ Bon à savoir :
   distribué : de 10,7 à 12,8 en **gaz H** (presque toute la France), de 9,5 à
   10,5 en **gaz B** (Hauts-de-France). Le 11.2 de l'exemple ne vaut donc pas
   pour tout le monde.
+- **Pourquoi un déclencheur programmé** : l'intégration Gazpar publie ses
+  valeurs avec leur date GRDF. Gladys les range dans l'historique, mais ne
+  lance pas les scènes pour une valeur datée : un déclencheur « change de
+  valeur » sur un appareil Gazpar ne part jamais. Sans conso, la scène
+  renvoie le même index : Gladys compte 0 kWh, et la carte du compteur MQTT
+  n'affiche pas « Pas de valeur récente » (affiché après 48 h sans valeur).
 - Si l'index Gazpar est déjà en kWh, sautez la variable et envoyez
-  directement `{{triggerEvent.last_value}}`.
+  directement « Dernière valeur de l'appareil ».
 - La première valeur sert de point de départ : la consommation apparaît à
   partir de la valeur suivante (le lendemain).
 - GRDF envoie une valeur par jour, souvent avec deux jours de retard.
-  Gladys enregistre une valeur à son arrivée (un message MQTT ne porte pas
-  de date) : la conso d'un jour compte le jour où elle arrive dans Gladys,
+  Gladys enregistre une valeur quand la scène l'envoie (un message MQTT ne
+  porte pas de date) : la conso d'un jour compte le jour où elle est envoyée,
   dans un seul créneau de 30 minutes. Les totaux par mois sont justes (sauf
   autour d'un changement de mois), le détail par jour est décalé, le détail
   heure par heure n'a pas de sens.

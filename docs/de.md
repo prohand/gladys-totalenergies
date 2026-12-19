@@ -178,11 +178,14 @@ MQTT-Zähler, den eine Szene füttert.
    **Speichern**.
 2. Ordnen Sie Ihren TotalEnergies-Vertrag diesem MQTT-Zähler zu.
 3. Legen Sie eine Szene an:
-   - Auslöser: der „Zählerstand“ des Gazpar-Geräts ändert seinen Wert.
-   - Aktion **Variable setzen**, Modus **Berechnet**:
-     `{{triggerEvent.last_value}} * 11.2` (Ihr Umrechnungsfaktor, mit Punkt,
-     nicht mit Komma).
-   - Aktion **MQTT-Nachricht senden**: das Topic des Zählerstands, das auf
+   - Auslöser **Zeitabhängiger Auslöser**, **Jeden Tag**, zum Beispiel um
+     12:00 (nach der nächtlichen Gazpar-Aktualisierung).
+   - Aktion **Gerätewert abrufen**: das Gazpar-Gerät, Funktion
+     „Zählerstand“.
+   - Aktion **Eine Variable definieren**, Modus **Berechnet**: `round(… * 11.2, 1)`,
+     wobei `…` die Variable „Letzter Gerätewert“ ist (`{{` tippen, um sie zu
+     wählen) und 11.2 Ihr Umrechnungsfaktor, mit Punkt, nicht mit Komma.
+   - Aktion **MQTT-Message senden**: das Topic des Zählerstands, das auf
      der Karte des MQTT-Geräts steht
      (`gladys/master/device/<gerät>/feature/<zählerstand>/state`), und als
      Nachricht die Variable aus dem vorigen Schritt (`{{` tippen, um sie zu
@@ -200,13 +203,20 @@ Gut zu wissen:
   Ihrer Gemeinde (Höhe, Lieferdruck) und vom gelieferten Gas ab: 10,7 bis 12,8
   bei **H-Gas** (fast ganz Frankreich), 9,5 bis 10,5 bei **L-Gas (gaz B)**
   (Hauts-de-France). Die 11.2 aus dem Beispiel passt also nicht für alle.
+- **Warum ein zeitabhängiger Auslöser**: Die Gazpar-Integration
+  veröffentlicht ihre Werte mit ihrem GRDF-Datum. Gladys legt sie im Verlauf
+  ab, startet aber keine Szene für einen datierten Wert: Ein Auslöser
+  „ändert seinen Wert“ auf einem Gazpar-Gerät löst nie aus. Ohne Verbrauch
+  sendet die Szene denselben Zählerstand erneut: Gladys zählt 0 kWh, und
+  die Karte des MQTT-Zählers zeigt nicht „Kein aktueller Wert“ (erscheint
+  nach 48 h ohne Wert).
 - Ist der Gazpar-Zählerstand schon in kWh, lassen Sie die Variable weg und
-  senden Sie direkt `{{triggerEvent.last_value}}`.
+  senden Sie direkt „Letzter Gerätewert“.
 - Der erste Wert ist der Ausgangspunkt: Der Verbrauch erscheint ab dem
   nächsten Wert (am Folgetag).
 - GRDF sendet einen Wert pro Tag, oft zwei Tage verspätet. Gladys speichert
-  einen Wert bei seiner Ankunft (eine MQTT-Nachricht enthält kein Datum):
-  Der Verbrauch eines Tages zählt an dem Tag, an dem er in Gladys ankommt,
+  einen Wert, wenn die Szene ihn sendet (eine MQTT-Nachricht enthält kein
+  Datum): Der Verbrauch eines Tages zählt an dem Tag, an dem er gesendet wird,
   in einem einzigen 30-Minuten-Intervall. Die Monatssummen stimmen (außer um
   einen Monatswechsel herum), die Tageswerte sind verschoben, die
   stündliche Aufteilung ist bedeutungslos.
