@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.9] - 2026-12-20
+
 - Docs: « Gas contract (Gazpar) » section: « No recent value » shows after
   Gladys' « Time to expiry of a state » (48 h by default, adjustable in
   Settings > System), not after a fixed 48 h.
@@ -100,7 +102,8 @@ the notes of the version's GitHub Release.
   Release workflow, multi-arch image build, GitHub Releases, Dependabot.
 - `SECURITY.md`, `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.8...HEAD
+[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.9...HEAD
+[0.1.9]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.8...v0.1.9
 [0.1.8]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.7...v0.1.8
 [0.1.7]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.6...v0.1.7
 [0.1.6]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.5...v0.1.6
