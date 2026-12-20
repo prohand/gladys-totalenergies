@@ -201,8 +201,7 @@ Conviene saber:
   inicia las escenas para un valor fechado: un disparador « cambia de
   valor » en un dispositivo Gazpar no se activa nunca. Sin consumo, la
   escena vuelve a enviar el mismo índice: Gladys cuenta 0 kWh, y la ficha
-  del contador MQTT no muestra « Sin valor reciente » (aparece tras 48 h sin
-  valor).
+  del contador MQTT no muestra « Sin valor reciente » (aparece cuando el último valor supera el **Tiempo de caducidad de un estado**, 48 h por defecto, en Configuración > Sistema).
 - Si el índice Gazpar ya está en kWh, omita la variable y envíe directamente
   « Último valor del dispositivo ».
 - El primer valor sirve de punto de partida: el consumo aparece a partir del
