@@ -195,7 +195,7 @@ Good to know:
   start scenes for a dated value: a « changes value » trigger on a Gazpar
   device never fires. Without consumption, the scene sends the same index
   again: Gladys counts 0 kWh, and the MQTT meter card does not show « No
-  recent value » (shown after 48 h without a value).
+  recent value » (shown once the last value is older than the **Time to expiry of a state**, 48 h by default, in Settings > System).
 - If the Gazpar index is already in kWh, skip the variable and send
   « Device last value » directly.
 - The first value is the starting point: consumption shows from the next

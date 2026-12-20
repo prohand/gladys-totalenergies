@@ -208,8 +208,7 @@ Gut zu wissen:
   ab, startet aber keine Szene für einen datierten Wert: Ein Auslöser
   „ändert seinen Wert“ auf einem Gazpar-Gerät löst nie aus. Ohne Verbrauch
   sendet die Szene denselben Zählerstand erneut: Gladys zählt 0 kWh, und
-  die Karte des MQTT-Zählers zeigt nicht „Kein aktueller Wert“ (erscheint
-  nach 48 h ohne Wert).
+  die Karte des MQTT-Zählers zeigt nicht „Kein aktueller Wert“ (erscheint, sobald der letzte Wert älter ist als die **Zeit bis zum Ablauf eines Zustands**, standardmäßig 48 h, unter Einstellungen > System).
 - Ist der Gazpar-Zählerstand schon in kWh, lassen Sie die Variable weg und
   senden Sie direkt „Letzter Gerätewert“.
 - Der erste Wert ist der Ausgangspunkt: Der Verbrauch erscheint ab dem

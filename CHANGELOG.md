@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+- Docs: « Gas contract (Gazpar) » section: « No recent value » shows after
+  Gladys' « Time to expiry of a state » (48 h by default, adjustable in
+  Settings > System), not after a fixed 48 h.
+
 ## [0.1.8] - 2026-12-19
 
 - Docs: « Gas contract (Gazpar) » section: run the scene on a daily

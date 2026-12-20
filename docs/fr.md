@@ -203,7 +203,7 @@ Bon à savoir :
   lance pas les scènes pour une valeur datée : un déclencheur « change de
   valeur » sur un appareil Gazpar ne part jamais. Sans conso, la scène
   renvoie le même index : Gladys compte 0 kWh, et la carte du compteur MQTT
-  n'affiche pas « Pas de valeur récente » (affiché après 48 h sans valeur).
+  n'affiche pas « Pas de valeur récente » (affiché quand la dernière valeur dépasse le **Délai avant expiration d'un état**, 48 h par défaut, dans Paramètres > Système).
 - Si l'index Gazpar est déjà en kWh, sautez la variable et envoyez
   directement « Dernière valeur de l'appareil ».
 - La première valeur sert de point de départ : la consommation apparaît à
