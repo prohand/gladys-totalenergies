@@ -197,7 +197,10 @@ Gut zu wissen:
 
 - **Umrechnungsfaktor**: Nehmen Sie einen Mittelwert von Ihrer Rechnung oder Ihrem GRDF-Kundenbereich und **ändern Sie ihn danach nicht mehr**. Die Szene multipliziert den
   ganzen Zählerstand: Von 11,20 auf 11,25 bei 5.000 m³ ergäbe auf einen
-  Schlag einen Sprung von 250 kWh. Tragen Sie ihn fest in die Formel ein:
+  Schlag einen Sprung von 250 kWh. Und Gladys zählt einen Anstieg des
+  Zählerstands voll als Verbrauch, ignoriert aber einen Rückgang (gilt als
+  Zählerrücksetzung): Mit einem schwankenden Faktor gleichen sich die
+  Abweichungen nicht aus, sie summieren sich. Tragen Sie ihn fest in die Formel ein:
   Nehmen Sie nicht den Faktor, den die Gazpar-Integration eventuell
   veröffentlicht, er ändert sich mit den GRDF-Aktualisierungen. Er hängt von
   Ihrer Gemeinde (Höhe, Lieferdruck) und vom gelieferten Gas ab: 10,7 bis 12,8

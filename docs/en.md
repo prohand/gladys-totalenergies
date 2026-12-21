@@ -184,7 +184,9 @@ Good to know:
 
 - **Coefficient**: take an average value from your bill or your GRDF customer area and
   **never change it**. The scene multiplies the whole index: going from 11.20
-  to 11.25 on a 5,000 m³ index would make a 250 kWh jump at once. Type it
+  to 11.25 on a 5,000 m³ index would make a 250 kWh jump at once. And Gladys counts a rise of the index in
+  full as consumption, but ignores a drop (seen as a meter reset): with a
+  moving coefficient, the gaps do not cancel out, they add up. Type it
   into the formula: do not take the coefficient the Gazpar integration may
   publish, it changes with GRDF updates. It depends on your town (altitude,
   delivery pressure) and on the gas supplied: 10.7 to 12.8 with **H gas**

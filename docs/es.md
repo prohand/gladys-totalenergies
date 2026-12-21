@@ -191,6 +191,9 @@ Conviene saber:
 - **Coeficiente**: tome un valor medio de su factura o de su área de cliente GRDF y **no
   lo cambie después**. La escena multiplica el índice completo: pasar de
   11,20 a 11,25 en un índice de 5.000 m³ daría un salto de 250 kWh de golpe.
+  Además, Gladys cuenta una subida del índice entera como consumo, pero ignora
+  una bajada (vista como una puesta a cero del contador): con un coeficiente
+  que cambia, las diferencias no se compensan, se suman.
   Escríbalo en la fórmula: no use el coeficiente que la integración Gazpar
   puede publicar, cambia con las actualizaciones de GRDF. Depende de su
   municipio (altitud, presión de suministro) y del gas distribuido: de 10,7 a

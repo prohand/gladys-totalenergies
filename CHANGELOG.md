@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+- Docs: « Gas contract (Gazpar) » section: why the coefficient must stay fixed —
+  Gladys counts a rise of the index in full and ignores a drop, so the gaps of a
+  moving coefficient add up instead of cancelling out.
+
 ## [0.1.9] - 2026-12-20
 
 - Docs: « Gas contract (Gazpar) » section: « No recent value » shows after
