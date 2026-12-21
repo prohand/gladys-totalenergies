@@ -192,7 +192,9 @@ Bon à savoir :
 
 - **Coefficient** : prenez une valeur moyenne de votre facture ou de votre espace client GRDF et **ne la changez plus**. La scène multiplie l'index complet : passer
   de 11,20 à 11,25 sur un index de 5 000 m³ ferait un saut de 250 kWh d'un
-  coup. Écrivez-la dans la formule : ne prenez pas le coefficient que
+  coup. Or Gladys compte une hausse de l'index en entier comme de la conso, et
+  ignore une baisse (vue comme une remise à zéro du compteur) : avec un
+  coefficient qui bouge, les écarts ne se compensent pas, ils s'ajoutent. Écrivez-la dans la formule : ne prenez pas le coefficient que
   l'intégration Gazpar peut publier, il change avec les mises à jour GRDF.
   Il dépend de votre commune (altitude, pression de livraison) et du gaz
   distribué : de 10,7 à 12,8 en **gaz H** (presque toute la France), de 9,5 à
