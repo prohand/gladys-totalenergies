@@ -10,6 +10,10 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.11] - 2026-12-22
+
+- Maintenance release, no functional change.
+
 ## [0.1.10] - 2026-12-21
 
 - Docs: « Gas contract (Gazpar) » section: why the coefficient must stay fixed —
@@ -108,7 +112,8 @@ the notes of the version's GitHub Release.
   Release workflow, multi-arch image build, GitHub Releases, Dependabot.
 - `SECURITY.md`, `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.10...HEAD
+[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.11...HEAD
+[0.1.11]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.10...v0.1.11
 [0.1.10]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.9...v0.1.10
 [0.1.9]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.8...v0.1.9
 [0.1.8]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.7...v0.1.8
