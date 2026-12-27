@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.1.12] - 2026-12-27
+
 ### Fixed
 
 - Memory growth: the date formatters are now reused instead of being created again for every date, which could fill the memory of the container over time.
@@ -116,7 +118,8 @@ the notes of the version's GitHub Release.
   Release workflow, multi-arch image build, GitHub Releases, Dependabot.
 - `SECURITY.md`, `CLAUDE.md`.
 
-[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.11...HEAD
+[Unreleased]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.12...HEAD
+[0.1.12]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.11...v0.1.12
 [0.1.11]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.10...v0.1.11
 [0.1.10]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.9...v0.1.10
 [0.1.9]: https://github.com/prohand/gladys-totalenergies/compare/v0.1.8...v0.1.9
